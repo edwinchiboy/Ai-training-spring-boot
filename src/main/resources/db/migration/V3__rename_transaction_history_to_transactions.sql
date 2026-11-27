@@ -1,0 +1,13 @@
+ALTER TABLE transaction_history RENAME TO transactions;
+
+ALTER TABLE transactions RENAME CONSTRAINT pk_transaction_history TO pk_transactions;
+ALTER TABLE transactions RENAME CONSTRAINT uk_transaction_history_reference TO uk_transactions_reference;
+ALTER TABLE transactions RENAME CONSTRAINT fk_transaction_history_wallet TO fk_transactions_wallet;
+ALTER TABLE transactions RENAME CONSTRAINT chk_transaction_history_type TO chk_transactions_type;
+ALTER TABLE transactions RENAME CONSTRAINT chk_transaction_history_amount_positive TO chk_transactions_amount_positive;
+ALTER TABLE transactions RENAME CONSTRAINT chk_transaction_history_currency TO chk_transactions_currency;
+ALTER TABLE transactions RENAME CONSTRAINT chk_transaction_history_status TO chk_transactions_status;
+
+ALTER INDEX idx_transaction_history_wallet_id RENAME TO idx_transactions_wallet_id;
+ALTER INDEX idx_transaction_history_status RENAME TO idx_transactions_status;
+ALTER INDEX idx_transaction_history_created_at RENAME TO idx_transactions_created_at;
