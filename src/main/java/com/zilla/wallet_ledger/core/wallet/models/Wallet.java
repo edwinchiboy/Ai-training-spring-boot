@@ -17,11 +17,10 @@ import javax.persistence.Enumerated;
 import javax.persistence.Index;
 import javax.persistence.Table;
 import javax.persistence.UniqueConstraint;
+import java.math.BigDecimal;
 
 /**
  * Wallet aggregate holding customer balance.
- * Note: balance intentionally uses Double (PostgreSQL DOUBLE PRECISION) as the
- * baseline schema weakness to be diagnosed and safely migrated to NUMERIC(19, 4).
  */
 @Getter
 @Setter
@@ -53,8 +52,8 @@ public class Wallet extends Audit {
     private String currency = "NGN";
 
     @Builder.Default
-    @Column(name = "balance", nullable = false)
-    private Double balance = 0.0d;
+    @Column(name = "balance", nullable = false, precision = 19, scale = 4)
+    private BigDecimal balance = BigDecimal.ZERO;
 
     @Builder.Default
     @Enumerated(EnumType.STRING)

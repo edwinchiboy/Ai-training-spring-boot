@@ -5,6 +5,7 @@ import com.zilla.wallet_ledger.core.wallet.models.Wallet;
 import lombok.Builder;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 
 @Data
@@ -15,7 +16,7 @@ public class WalletDto {
     private String customerId;
     private String walletReference;
     private String currency;
-    private Double balance;
+    private BigDecimal balance;
     private WalletStatus status;
     private Instant createdAt;
 

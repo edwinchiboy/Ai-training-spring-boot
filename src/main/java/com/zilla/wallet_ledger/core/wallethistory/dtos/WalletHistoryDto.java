@@ -5,6 +5,7 @@ import com.zilla.wallet_ledger.core.wallethistory.models.WalletHistory;
 import lombok.Builder;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 
 @Data
@@ -15,9 +16,9 @@ public class WalletHistoryDto {
     private String walletId;
     private String transactionId;
     private WalletActivityType activityType;
-    private Double amount;
-    private Double balanceBefore;
-    private Double balanceAfter;
+    private BigDecimal amount;
+    private BigDecimal balanceBefore;
+    private BigDecimal balanceAfter;
     private String currency;
     private String narration;
     private Instant createdAt;

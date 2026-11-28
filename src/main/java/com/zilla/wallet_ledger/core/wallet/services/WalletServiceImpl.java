@@ -26,6 +26,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -66,17 +67,19 @@ public class WalletServiceImpl extends BaseServiceImpl<Wallet, WalletRepository>
         final String currency = (request.getCurrency() == null || request.getCurrency().trim().isEmpty())
                 ? "NGN"
                 : request.getCurrency().trim().toUpperCase();
-        final double openingBalance = request.getInitialBalance() == null ? 0.0d : request.getInitialBalance();
+        final BigDecimal openingBalance = request.getInitialBalance() == null
+                ? BigDecimal.ZERO
+                : request.getInitialBalance();
 
         final Wallet wallet = save(Wallet.builder()
                 .customerId(customer.getId())
                 .walletReference(reference)
                 .currency(currency)
-                .balance(0.0d)
+                .balance(BigDecimal.ZERO)
                 .status(WalletStatus.ACTIVE)
                 .build());
 
-        if (openingBalance > 0.0d) {
+        if (openingBalance.compareTo(BigDecimal.ZERO) > 0) {
             processTransaction(
                     wallet.getId(),
                     TransactionType.CREDIT,
@@ -137,10 +140,10 @@ public class WalletServiceImpl extends BaseServiceImpl<Wallet, WalletRepository>
     public TransactionDto processTransaction(
             final String walletId,
             final TransactionType transactionType,
-            final Double amount,
+            final BigDecimal amount,
             final String transactionReference,
             final String description) {
-        if (amount == null || amount <= 0.0d) {
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new WalletLedgerException(
                     "Transaction amount must be positive",
                     HttpStatus.BAD_REQUEST,
@@ -168,14 +171,14 @@ public class WalletServiceImpl extends BaseServiceImpl<Wallet, WalletRepository>
                     "DUPLICATE_TRANSACTION_REFERENCE");
         }
 
-        final double balanceBefore = wallet.getBalance();
-        if (transactionType == TransactionType.DEBIT && balanceBefore < amount) {
+        final BigDecimal balanceBefore = wallet.getBalance();
+        if (transactionType == TransactionType.DEBIT && balanceBefore.compareTo(amount) < 0) {
             throw new InsufficientFundsException("Insufficient wallet balance");
         }
 
-        final double balanceAfter = transactionType == TransactionType.CREDIT
-                ? balanceBefore + amount
-                : balanceBefore - amount;
+        final BigDecimal balanceAfter = transactionType == TransactionType.CREDIT
+                ? balanceBefore.add(amount)
+                : balanceBefore.subtract(amount);
 
         wallet.setBalance(balanceAfter);
         save(wallet);
@@ -185,7 +188,7 @@ public class WalletServiceImpl extends BaseServiceImpl<Wallet, WalletRepository>
                 wallet.getCurrency(),
                 reference,
                 transactionType,
-                amount,
+                amount.doubleValue(),
                 TransactionStatus.SUCCESSFUL,
                 description);
 

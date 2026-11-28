@@ -10,6 +10,7 @@ import com.zilla.wallet_ledger.core.wallet.models.Wallet;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface WalletService extends BaseService<Wallet> {
@@ -29,7 +30,7 @@ public interface WalletService extends BaseService<Wallet> {
     TransactionDto processTransaction(
             String walletId,
             TransactionType transactionType,
-            Double amount,
+            BigDecimal amount,
             String transactionReference,
             String description);
 }

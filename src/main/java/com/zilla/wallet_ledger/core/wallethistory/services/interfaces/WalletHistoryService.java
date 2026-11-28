@@ -7,6 +7,7 @@ import com.zilla.wallet_ledger.core.wallethistory.models.WalletHistory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface WalletHistoryService extends BaseService<WalletHistory> {
@@ -16,9 +17,9 @@ public interface WalletHistoryService extends BaseService<WalletHistory> {
             String transactionId,
             String currency,
             WalletActivityType activityType,
-            Double amount,
-            Double balanceBefore,
-            Double balanceAfter,
+            BigDecimal amount,
+            BigDecimal balanceBefore,
+            BigDecimal balanceAfter,
             String narration);
 
     WalletHistoryDto getWalletHistoryById(String id);

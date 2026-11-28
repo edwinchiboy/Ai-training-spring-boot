@@ -22,6 +22,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -54,7 +55,7 @@ class WalletServiceImplTest {
                 .customerId("cust-1")
                 .walletReference("WLT-001")
                 .currency("NGN")
-                .balance(1000.0d)
+                .balance(new BigDecimal("1000.00"))
                 .status(WalletStatus.ACTIVE)
                 .build();
         activeWallet.setId("wlt-1");
@@ -63,7 +64,7 @@ class WalletServiceImplTest {
     @Test
     void creditWallet_updatesBalanceAndRecordsHistories() {
         final WalletBalanceUpdateRequest request = new WalletBalanceUpdateRequest();
-        request.setAmount(250.50d);
+        request.setAmount(new BigDecimal("250.50"));
         request.setTransactionReference("TXN-CREDIT-1");
         request.setDescription("Top up");
 
@@ -88,22 +89,29 @@ class WalletServiceImplTest {
                 .thenReturn(savedTx);
         when(walletHistoryService.recordMovement(
                 eq("wlt-1"), eq("txn-1"), eq("NGN"), eq(WalletActivityType.CREDIT),
-                eq(250.50d), eq(1000.0d), eq(1250.50d), eq("Top up")))
+                eq(new BigDecimal("250.50")), eq(new BigDecimal("1000.00")), eq(new BigDecimal("1250.50")), eq("Top up")))
                 .thenReturn(WalletHistory.builder().build());
 
         final TransactionDto result = walletService.creditWallet("wlt-1", request);
 
         assertThat(result.getId()).isEqualTo("txn-1");
         assertThat(result.getWalletId()).isEqualTo("wlt-1");
-        assertThat(activeWallet.getBalance()).isEqualTo(1250.50d);
+        assertThat(activeWallet.getBalance()).isEqualByComparingTo("1250.50");
         verify(walletHistoryService).recordMovement(
-                "wlt-1", "txn-1", "NGN", WalletActivityType.CREDIT, 250.50d, 1000.0d, 1250.50d, "Top up");
+                "wlt-1",
+                "txn-1",
+                "NGN",
+                WalletActivityType.CREDIT,
+                new BigDecimal("250.50"),
+                new BigDecimal("1000.00"),
+                new BigDecimal("1250.50"),
+                "Top up");
     }
 
     @Test
     void debitWallet_throwsInsufficientFundsWhenBalanceTooLow() {
         final WalletBalanceUpdateRequest request = new WalletBalanceUpdateRequest();
-        request.setAmount(1500.0d);
+        request.setAmount(new BigDecimal("1500.00"));
         request.setTransactionReference("TXN-DEBIT-FAIL");
 
         when(walletRepository.findOneById_("wlt-1")).thenReturn(Optional.of(activeWallet));
@@ -118,7 +126,7 @@ class WalletServiceImplTest {
     void creditWallet_throwsWhenWalletFrozen() {
         activeWallet.setStatus(WalletStatus.FROZEN);
         final WalletBalanceUpdateRequest request = new WalletBalanceUpdateRequest();
-        request.setAmount(100.0d);
+        request.setAmount(new BigDecimal("100.00"));
 
         when(walletRepository.findOneById_("wlt-1")).thenReturn(Optional.of(activeWallet));
 

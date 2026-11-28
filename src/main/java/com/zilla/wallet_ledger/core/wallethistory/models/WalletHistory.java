@@ -16,11 +16,10 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.persistence.Index;
 import javax.persistence.Table;
+import java.math.BigDecimal;
 
 /**
  * Immutable wallet balance movement log entry linked to a transaction.
- * Note: amount, balanceBefore, and balanceAfter intentionally use Double
- * (PostgreSQL DOUBLE PRECISION) in the baseline schema.
  */
 @Getter
 @Setter
@@ -49,14 +48,14 @@ public class WalletHistory extends Audit {
     @Column(name = "activity_type", nullable = false, updatable = false, length = 20)
     private WalletActivityType activityType;
 
-    @Column(name = "amount", nullable = false, updatable = false)
-    private Double amount;
+    @Column(name = "amount", nullable = false, updatable = false, precision = 19, scale = 4)
+    private BigDecimal amount;
 
-    @Column(name = "balance_before", nullable = false, updatable = false)
-    private Double balanceBefore;
+    @Column(name = "balance_before", nullable = false, updatable = false, precision = 19, scale = 4)
+    private BigDecimal balanceBefore;
 
-    @Column(name = "balance_after", nullable = false, updatable = false)
-    private Double balanceAfter;
+    @Column(name = "balance_after", nullable = false, updatable = false, precision = 19, scale = 4)
+    private BigDecimal balanceAfter;
 
     @Column(name = "currency", nullable = false, updatable = false, length = 3)
     private String currency;

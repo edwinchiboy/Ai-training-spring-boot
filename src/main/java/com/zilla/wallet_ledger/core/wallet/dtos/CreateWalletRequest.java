@@ -6,6 +6,7 @@ import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
+import java.math.BigDecimal;
 
 @Data
 public class CreateWalletRequest {
@@ -20,5 +21,5 @@ public class CreateWalletRequest {
     private String currency = "NGN";
 
     @DecimalMin(value = "0.0", message = "Initial balance cannot be negative")
-    private Double initialBalance = 0.0d;
+    private BigDecimal initialBalance = BigDecimal.ZERO;
 }

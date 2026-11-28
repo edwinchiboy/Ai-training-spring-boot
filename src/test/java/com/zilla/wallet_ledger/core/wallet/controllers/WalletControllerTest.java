@@ -16,6 +16,8 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
@@ -40,7 +42,7 @@ class WalletControllerTest {
         final CreateWalletRequest request = new CreateWalletRequest();
         request.setCustomerId("cust-1");
         request.setCurrency("NGN");
-        request.setInitialBalance(500.0d);
+        request.setInitialBalance(new BigDecimal("500.00"));
 
         when(walletService.createWallet(any(CreateWalletRequest.class)))
                 .thenReturn(WalletDto.builder()
@@ -48,7 +50,7 @@ class WalletControllerTest {
                         .customerId("cust-1")
                         .walletReference("WLT-001")
                         .currency("NGN")
-                        .balance(500.0d)
+                        .balance(new BigDecimal("500.00"))
                         .status(WalletStatus.ACTIVE)
                         .build());
 
@@ -58,13 +60,13 @@ class WalletControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.message").value("Wallet created successfully"))
                 .andExpect(jsonPath("$.data.id").value("wlt-1"))
-                .andExpect(jsonPath("$.data.balance").value(500.0d));
+                .andExpect(jsonPath("$.data.balance").value(500.0));
     }
 
     @Test
     void creditWallet_returnsTransactionDto() throws Exception {
         final WalletBalanceUpdateRequest request = new WalletBalanceUpdateRequest();
-        request.setAmount(100.25d);
+        request.setAmount(new BigDecimal("100.25"));
         request.setDescription("Deposit");
 
         when(walletService.creditWallet(eq("wlt-1"), any(WalletBalanceUpdateRequest.class)))

@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -30,9 +31,9 @@ public class WalletHistoryServiceImpl
             final String transactionId,
             final String currency,
             final WalletActivityType activityType,
-            final Double amount,
-            final Double balanceBefore,
-            final Double balanceAfter,
+            final BigDecimal amount,
+            final BigDecimal balanceBefore,
+            final BigDecimal balanceAfter,
             final String narration) {
         final WalletHistory entry = WalletHistory.builder()
                 .walletId(walletId)

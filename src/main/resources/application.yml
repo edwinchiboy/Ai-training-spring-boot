@@ -4,7 +4,7 @@ server:
 
 spring:
   application:
-    name: wallet-ledger-service
+    name: input1
   lifecycle:
     timeout-per-shutdown-phase: 30s
   datasource:

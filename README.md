@@ -1,4 +1,4 @@
-# wallet-ledger-service
+# input1
 
 Lightweight Spring Boot financial wallet and ledger application configured with PostgreSQL and Flyway as the baseline starter project for safe database schema migration exercises.
 
@@ -20,9 +20,9 @@ Located under `com.zilla.wallet_ledger.core`:
 - `wallethistory` — `WalletHistory`, `WalletHistoryRepository`, `WalletHistoryService`, `WalletHistoryController` (`/api/v1/wallet-histories`)
 - `transaction` — `Transaction`, `TransactionRepository`, `TransactionService`, `TransactionController` (`/api/v1/transactions`)
 
-## Intentional Baseline Weakness (For Migration Exercise)
+## Monetary Precision
 
-In `V1__create_initial_schema.sql` and the corresponding JPA entities, monetary columns (`wallets.balance`, `transactions.amount`, `wallet_history.amount`, `wallet_history.balance_before`, `wallet_history.balance_after`) use floating-point `DOUBLE PRECISION` (`Double` in Java) rather than exact fixed-point `NUMERIC(19, 4)` (`BigDecimal` in Java). Seed data in `V2__seed_initial_financial_data.sql` includes decimal micro-transactions illustrating IEEE-754 precision drift.
+In `V4__convert_wallet_monetary_columns_to_numeric.sql`, monetary columns on `wallets` (`balance`) and `wallet_history` (`amount`, `balance_before`, `balance_after`) were migrated from `DOUBLE PRECISION` to fixed-point `NUMERIC(19, 4)` (`BigDecimal` in Java), while `transactions.amount` remains `DOUBLE PRECISION` (`Double` in Java).
 
 ## Running Locally
 

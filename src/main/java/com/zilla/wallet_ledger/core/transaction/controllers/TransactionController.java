@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/v1/transactions")
@@ -33,7 +34,7 @@ public class TransactionController {
         final TransactionDto result = walletService.processTransaction(
                 request.getWalletId(),
                 request.getTransactionType(),
-                request.getAmount(),
+                request.getAmount() == null ? null : BigDecimal.valueOf(request.getAmount()),
                 request.getTransactionReference(),
                 request.getDescription());
         return ResponseEntity.status(HttpStatus.CREATED)
